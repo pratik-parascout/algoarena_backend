@@ -1,15 +1,25 @@
 import { Injectable } from '@nestjs/common';
+import { LoginDto } from './dto/login.dto';
+import { RegisterDto } from './dto/register.dto';
 
 @Injectable()
 export class AuthService {
-  register() {
+  register(dto: RegisterDto) {
     return {
-      message: 'Registered Successfully',
+      success: true,
+      data: {
+        dto,
+        message: 'Registered Successfully',
+      },
     };
   }
-  login() {
+  login(dto: LoginDto) {
     return {
-      message: 'Login Successful',
+      success: true,
+      data: {
+        dto,
+        message: 'Login Successful',
+      },
     };
   }
 }
